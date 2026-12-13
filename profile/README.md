@@ -92,9 +92,8 @@ The four code repositories deliver the same way; the context repository deploys 
 
 - **Development** deploys on every merge to `main`.
 - **Production** deploys from a `v*.*.*` tag. Only the owner can create one, and the deploy waits for the
-  owner's approval in the GitHub environment `production`. `web-subscriptions` has both gates today; the
-  three CDK repositories get the approval once their deploy roles move to the environment
-  ([ADR-022](https://github.com/chocala-cloud/ai-product-engineering-context/blob/main/decisions/ADR-022-production-releases-approved-by-the-owner.md)).
+  owner's approval in the GitHub environment `production`, the only place AWS trusts a production
+  deploy from ([ADR-022](https://github.com/chocala-cloud/ai-product-engineering-context/blob/main/decisions/ADR-022-production-releases-approved-by-the-owner.md)).
 - **Credentials.** GitHub Actions reaches AWS through OIDC, so no AWS key is stored anywhere; people use
   AWS SSO. Each environment is its own AWS account.
 
